@@ -195,7 +195,7 @@ rs.mimic.BasicLedScript = class extends rs.mimic.ComponentScript {
             let curData = args.dataProvider.getCurData(cnlNum);
             let prevData = args.dataProvider.getPrevData(cnlNum);
 
-            if (dataProvider.dataChanged(curData, prevData)) {
+            if (args.dataProvider.dataChanged(curData, prevData)) {
                 let color = props.defaultColor;
 
                 if (curData.d.stat > 0) {
@@ -288,7 +288,7 @@ rs.mimic.BasicToggleScript = class extends rs.mimic.ComponentScript {
             let curData = args.dataProvider.getCurData(cnlNum);
             let prevData = args.dataProvider.getPrevData(cnlNum);
 
-            if (dataProvider.dataChanged(curData, prevData)) {
+            if (args.dataProvider.dataChanged(curData, prevData)) {
                 let props = args.component.properties;
                 let position = BasicTogglePosition.NOT_SET;
 
@@ -601,13 +601,17 @@ rs.mimic.BasicColorCondition = class extends rs.mimic.Condition {
         return "BasicColorCondition";
     }
 
+    get displayValue() {
+        return this.color;
+    }
+
     static parse(source) {
         const PropertyParser = rs.mimic.PropertyParser;
         let colorCondition = new rs.mimic.BasicColorCondition();
 
         if (source) {
-            colorCondition.color = PropertyParser.parseString(source.color);
             colorCondition._copyFrom(source);
+            colorCondition.color = PropertyParser.parseString(source.color);
         }
 
         return colorCondition;

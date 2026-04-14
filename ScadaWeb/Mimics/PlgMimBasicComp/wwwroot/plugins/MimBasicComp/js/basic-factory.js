@@ -49,7 +49,7 @@ rs.mimic.BasicLedScript = class extends rs.mimic.ComponentScript {
             let curData = args.dataProvider.getCurData(cnlNum);
             let prevData = args.dataProvider.getPrevData(cnlNum);
 
-            if (dataProvider.dataChanged(curData, prevData)) {
+            if (args.dataProvider.dataChanged(curData, prevData)) {
                 let color = props.defaultColor;
 
                 if (curData.d.stat > 0) {
@@ -142,7 +142,7 @@ rs.mimic.BasicToggleScript = class extends rs.mimic.ComponentScript {
             let curData = args.dataProvider.getCurData(cnlNum);
             let prevData = args.dataProvider.getPrevData(cnlNum);
 
-            if (dataProvider.dataChanged(curData, prevData)) {
+            if (args.dataProvider.dataChanged(curData, prevData)) {
                 let props = args.component.properties;
                 let position = BasicTogglePosition.NOT_SET;
 
